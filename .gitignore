@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.env
+# results produced by the evaluation scripts (large)
+v4/
+v4_kg/
+v5/
+v5_kg/
+logs/
+condor_logs/
+results/
+returned_datasets/
+hub_tag_runs/
+ar5iv_cache/

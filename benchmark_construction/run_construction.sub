@@ -1,0 +1,21 @@
+# HTCondor: build the benchmark (construction steps 01-08) in one job.
+# No GPU needed: the LLM steps call the OpenAI API (OPENAI_API_KEY in .env or the environment).
+# Submit from the repository root:
+#   mkdir -p condor_logs
+#   condor_submit benchmark_construction/run_construction.sub
+# A failed job is resubmitted (up to twice); finished papers are skipped on the rerun.
+
+executable          = benchmark_construction/run_construction.sh
+transfer_executable = false
+getenv              = true
+
+output         = condor_logs/construction.$(ClusterId).out
+error          = condor_logs/construction.$(ClusterId).err
+log            = condor_logs/construction.$(ClusterId).log
+
+request_CPUs   = 2
+request_memory = 8G
+
+max_retries    = 2
+
+queue

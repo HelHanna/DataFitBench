@@ -1,0 +1,21 @@
+# HTCondor: evaluate the finished retrieval runs (steps 02-08) in one job.
+# No GPU needed: steps 02 and 04 call the OpenAI API; the rest runs locally.
+# Submit from the repository root after the retrieval runs have finished:
+#   mkdir -p condor_logs
+#   condor_submit benchmark_evaluation/run_evaluation.sub
+# A failed job is resubmitted (up to twice); annotated datasets are skipped on the rerun.
+
+executable          = benchmark_evaluation/run_evaluation.sh
+transfer_executable = false
+getenv              = true
+
+output         = condor_logs/evaluation.$(ClusterId).out
+error          = condor_logs/evaluation.$(ClusterId).err
+log            = condor_logs/evaluation.$(ClusterId).log
+
+request_CPUs   = 8
+request_memory = 32G
+
+max_retries    = 2
+
+queue

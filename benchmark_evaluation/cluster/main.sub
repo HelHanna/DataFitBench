@@ -1,0 +1,53 @@
+# HTCondor: MAIN CONFIGURATION on the full benchmark (307 papers) -- all results of the main chapter.
+# Every job runs the agentic baseline (greedy, 32k context, 10 results per search -> v5/)
+# and DatasetChat S3 (-> v5_kg/) with the same model; the two Mistral models run as
+# baselines only (their tool calls were unreliable, see the thesis).
+# One job per model; every job starts its own vLLM server and runs all configurations of
+# the experiment for this model (run_experiments.sh).
+#
+# Submit from the repository root:
+#   mkdir -p condor_logs
+#   condor_submit benchmark_evaluation/cluster/main.sub
+# Without HTCondor, the same list runs one model after the other:
+#   bash benchmark_evaluation/cluster/run_all.sh benchmark_evaluation/cluster/main.sub
+#
+# Queue columns: <GPUs> <CPUs> <memory> <min. memory per GPU in MB> <model config> [options]
+#   model config: "<HF model>|<tool-call parser>|<env>|<reasoning parser>|<tp>|<extra vLLM args>"
+#   tp (5th field) = number of GPUs; extra vLLM args without spaces (use "=")
+#   options: see run_experiments.sh (e.g. --systems baseline)
+
+experiment          = main
+executable          = benchmark_evaluation/cluster/run_experiments.sh
+transfer_executable = false
+arguments           = "$(experiment) '$(cfg)' $(opts)"
+
+output         = condor_logs/main.$(ClusterId).$(ProcId).out
+error          = condor_logs/main.$(ClusterId).$(ProcId).err
+log            = condor_logs/main.$(ClusterId).log
+getenv         = true
+
+request_GPUs   = $(gpus)
+request_CPUs   = $(cpus)
+request_memory = $(memory)
+# GPU: at least Ampere (compute capability 8.0 -> bf16) and enough memory per GPU
+require_gpus   = (Capability >= 8.0) && (GlobalMemoryMb >= $(gpumem))
+
+# exit 4 (samples with infrastructure errors left) or 3 (infrastructure down) -> retry;
+# the rerun computes only the missing samples. Setup errors (exit 1) are not retried.
+max_retries    = 2
+retry_until    = (ExitCode != 3) && (ExitCode != 4)
+
+queue gpus, cpus, memory, gpumem, cfg, opts from (
+    # ---- 1 GPU
+    1  8 64G  40000 Qwen/Qwen2.5-7B-Instruct|hermes|default||1|
+    1  8 64G  40000 mistralai/Mistral-7B-Instruct-v0.3|mistral|default||1| --systems baseline
+    1  8 64G  40000 Qwen/Qwen3-8B|hermes|default|qwen3|1|
+    1  8 64G  40000 google/gemma-4-12B-it|gemma4|tf514||1|
+    1  8 64G  40000 Qwen/Qwen2.5-14B-Instruct|hermes|default||1|
+    1  8 64G  40000 Qwen/Qwen3-14B|hermes|default|qwen3|1|
+    1  8 64G  40000 openai/gpt-oss-20b|openai|default||1|
+    1  8 64G  70000 mistralai/Mistral-Small-24B-Instruct-2501|mistral|default||1| --systems baseline
+    # ---- 2 GPUs (tensor parallelism)
+    2 16 128G 75000 google/gemma-4-31B-it|gemma4|tf514||2|
+    2 16 128G 75000 meta-llama/Llama-3.3-70B-Instruct|llama3_json|default||2|--quantization=fp8
+)

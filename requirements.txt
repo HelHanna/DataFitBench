@@ -1,0 +1,17 @@
+# benchmark construction + dataset characterisation
+openai
+python-dotenv
+huggingface_hub
+requests
+beautifulsoup4
+# retrieval runs (baselines and DatasetChat)
+litellm
+mcp>=2
+anyio
+tqdm
+# ontology construction
+sentence-transformers
+scikit-learn
+# analyses
+numpy
+matplotlib

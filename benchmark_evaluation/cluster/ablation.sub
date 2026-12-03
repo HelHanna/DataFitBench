@@ -1,0 +1,44 @@
+# HTCondor: ablation of DatasetChat on the 100-paper subset (-> v4_kg/).
+# 12 settings (S0 ... S3, each with and without judgment) x context 16k/32k x default/greedy
+# sampling; gpt-oss-20b only with 16k context, Qwen2.5-7B only with 16k and default sampling.
+# One job per model; every job starts its own vLLM server and runs all configurations of
+# the experiment for this model (run_experiments.sh).
+#
+# Submit from the repository root:
+#   mkdir -p condor_logs
+#   condor_submit benchmark_evaluation/cluster/ablation.sub
+# Without HTCondor, the same list runs one model after the other:
+#   bash benchmark_evaluation/cluster/run_all.sh benchmark_evaluation/cluster/ablation.sub
+#
+# Queue columns: <GPUs> <CPUs> <memory> <min. memory per GPU in MB> <model config> [options]
+#   model config: "<HF model>|<tool-call parser>|<env>|<reasoning parser>|<tp>|<extra vLLM args>"
+#   tp (5th field) = number of GPUs; extra vLLM args without spaces (use "=")
+#   options: see run_experiments.sh (e.g. --systems baseline)
+
+experiment          = ablation
+executable          = benchmark_evaluation/cluster/run_experiments.sh
+transfer_executable = false
+arguments           = "$(experiment) '$(cfg)' $(opts)"
+
+output         = condor_logs/ablation.$(ClusterId).$(ProcId).out
+error          = condor_logs/ablation.$(ClusterId).$(ProcId).err
+log            = condor_logs/ablation.$(ClusterId).log
+getenv         = true
+
+request_GPUs   = $(gpus)
+request_CPUs   = $(cpus)
+request_memory = $(memory)
+# GPU: at least Ampere (compute capability 8.0 -> bf16) and enough memory per GPU
+require_gpus   = (Capability >= 8.0) && (GlobalMemoryMb >= $(gpumem))
+
+# exit 4 (samples with infrastructure errors left) or 3 (infrastructure down) -> retry;
+# the rerun computes only the missing samples. Setup errors (exit 1) are not retried.
+max_retries    = 2
+retry_until    = (ExitCode != 3) && (ExitCode != 4)
+
+queue gpus, cpus, memory, gpumem, cfg, opts from (
+    1  8 64G  40000 Qwen/Qwen2.5-14B-Instruct|hermes|default||1|
+    1  8 64G  40000 Qwen/Qwen3-14B|hermes|default|qwen3|1|
+    1  8 64G  40000 openai/gpt-oss-20b|openai|default||1| --ctx 16384
+    1  8 64G  40000 Qwen/Qwen2.5-7B-Instruct|hermes|default||1| --ctx 16384 --temps default
+)

@@ -1,0 +1,672 @@
+
+{
+    "canonical_tasks": [
+        "question_answering",
+        "classification",
+        "retrieval",
+        "ranking_and_recommendation",
+        "generation",
+        "transcription",
+        "information_extraction",
+        "detection_and_localization",
+        "regression",
+        "segmentation",
+        "forecasting",
+        "clustering",
+        "parsing",
+        "tracking",
+        "reconstruction_and_completion",
+        "alignment_and_matching",
+        "restoration_and_enhancement",
+        "source_separation",
+        "control_and_navigation",
+        "program_execution"
+    ],
+    "canonical_task_definitions": {
+        "question_answering":
+            "Answer a question by producing the requested information or answer from the given input, context, or knowledge.",
+
+        "classification":
+            "Assign one or more predefined labels or categories to an input based on its content or properties.",
+
+        "retrieval":
+            "Find and return relevant existing information, documents, passages, entities, or other items from a collection in response to an input.",
+
+        "ranking_and_recommendation":
+            "Order or recommend existing items according to their relevance, similarity, preference, or suitability for a given input or user.",
+
+        "generation":
+            "Produce new content or a modified output from an input, instruction, or conditioning signal, including generation, translation, transformation, completion, and correction.",
+
+        "transcription":
+            "Convert perceptual or sequential input such as speech, handwriting, visual text, or music into its corresponding textual or symbolic representation.",
+
+        "information_extraction":
+            "Identify and extract specific structured information, entities, relations, events, or other semantic elements from unstructured or semi-structured input.",
+
+        "detection_and_localization":
+            "Identify whether target objects, events, anomalies, defects, or other phenomena are present and, when applicable, determine where they occur.",
+
+        "regression":
+            "Predict a continuous, numerical, probabilistic, or otherwise quantitatively valued target from an input.",
+
+        "segmentation":
+            "Partition an input into meaningful regions, elements, or instances by assigning labels or boundaries to parts of the input.",
+
+        "forecasting":
+            "Predict future states, values, events, motions, or trajectories from observations available up to the prediction point.",
+
+        "clustering":
+            "Group inputs or instances into meaningful clusters based on their similarity without relying on predefined class labels.",
+
+        "parsing":
+            "Convert an input into a structured representation that explicitly captures its syntactic, semantic, discourse, or compositional structure.",
+
+        "tracking":
+            "Maintain the identity or state of a target across multiple observations, time steps, or interaction turns.",
+
+        "reconstruction_and_completion":
+            "Recover or infer missing, incomplete, or unobserved parts of an object, scene, shape, or other input to produce a more complete representation.",
+
+        "alignment_and_matching":
+            "Determine correspondences, equivalences, or spatial, temporal, structural, or semantic alignments between two or more inputs or representations.",
+
+        "restoration_and_enhancement":
+            "Recover or improve the quality, clarity, or appearance of an existing degraded input without primarily generating missing content.",
+
+        "source_separation":
+            "Separate a mixed signal or observation into its underlying constituent sources or components.",
+
+        "control_and_navigation":
+            "Select or execute actions that control an agent, system, or movement through an environment to achieve a desired state, behavior, or destination.",
+
+        "program_execution": 
+            "Predict or determine the behavior, execution result, output, state changes, or runtime behavior of a program or code input."
+    },
+    "task_specific_facets":{
+
+      "program_execution": {
+        "execution_target": {
+          "output": {},
+          "execution_trace": {},
+          "program_state": {},
+          "runtime_behavior": {}
+        }
+      },
+      "question_answering": {
+        "answer_format": {
+          "yes_no": {},
+          "factoid": {},
+          "multiple_choice": {
+            "candidate_selection": {},
+            "candidate_based_completion": {}
+          },
+          "extractive": {},
+          "open_ended": {},
+          "list": {}
+        },
+        "knowledge_access": {
+          "open_book": {},
+          "open_domain": {},
+          "closed_domain": {},
+          "grounded": {}
+        },
+        "information_source": {
+          "parametric":{},
+          "retrieved":{},
+          "provided_context":{}
+        }
+      },
+      "classification": {
+        "prediction_target": {
+          "category_recognition": {
+            "scene": {},
+            "texture": {},
+            "digit": {},
+            "character":{}
+          },
+          "paraphrase_detection": {},
+          "factual_consistency_detection": {},
+          "knowledge_conflict_detection": {},
+          "hallucination_detection": {},
+          "vulnerability_detection": {},
+          "defect_detection": {},
+          "data_contamination_detection": {},
+          "natural_language_inference": {},
+          "equivalence_checking": {
+            "clone_detection":{}
+          },
+          "relation": {},
+          "regulatory_element":{},
+          "event": {},
+          "safety": {
+            "toxicity": {},
+            "harmfulness": {},
+            "nsfw": {},
+            "hate-speech":{}
+          },
+          "bias": {},
+          "correctness": {
+            "program_validity": {},
+            "response_correctness": {},
+            "fact_verification": {}
+          },
+          "relevance":{},
+          "provenance": {
+            "authorship_attribution": {},
+            "ai_generated_content_detection": {}
+          },
+          "intent": {},
+          "dialogue_act":{},
+          "language": {
+            "sentiment": {},
+            "emotion": {},
+            "topic": {},
+            "stance": {},
+            "question": {},
+            "linguistic_acceptability": {}
+          }
+        },
+        "label_type": {
+          "binary": {},
+          "multi_class": {},
+          "multi_label": {},
+          "hierarchical": {},
+          "ordinal": {}
+        }
+      },
+      "retrieval": {
+        "retrieval_target": {
+          "information": {},
+          "document": {},
+          "passage": {},
+          "entity": {},
+          "conversation": {},
+          "product": {},
+          "argument": {},
+          "question":{}
+        },
+        "retrieval_setting": {
+          "dense": {},
+          "sparse": {},
+          "hybrid": {},
+          "conversational": {}
+        },
+        "retrieval_scope": {
+          "open_domain": {},
+          "closed_domain": {}
+        }
+      },
+      "ranking_and_recommendation": {
+        "ranking_target": {
+          "document": {},
+          "passage": {},
+          "item": {},
+          "entity": {}
+        },
+        "ranking_criterion": {
+          "relevance": {},
+          "similarity": {},
+          "preference": {
+            "preference_prediction": {},
+            "preference_modeling": {}
+          }
+        }
+      },
+      "generation": {
+        "generation_target": {
+          "summarization": {
+            "long_document": {},
+            "multi_document": {},
+            "single_document": {},
+            "dialogue": {},
+            "sentence": {},
+            "meeting": {}
+          },
+          "query_generation": {},
+          "translation": {},
+          "creative_generation": {
+            "story": {},
+            "poem": {},
+            "script": {},
+            "dialogue":{}
+          },
+          "transformation": {
+            "simplification": {},
+            "style_transfer": {},
+            "paraphrasing":{}
+          },
+          "claim_generation": {},
+          "question_generation": {},
+          "process_supervision_step_generation": {},
+          "caption_generation": {},
+          "proof_generation":{},
+          "free_completion": {},
+          "synthesis": {},
+          "problem_generation": {},
+          "unit_test_generation": {},
+          "explanation_generation": {},
+          "error_correction": {},
+          "pair_generation":{}
+        }
+      },
+      "transcription": {
+        "transcription_target": {
+          "automatic_speech_recognition": {},
+          "optical_character_recognition": {
+            "scene_text_recognition": {}
+          },
+          "handwriting_recognition": {},
+          "music_transcription": {}
+        }
+      },
+      "information_extraction": {
+        "information_extraction_target": {
+          "entity": {
+            "named_entity_recognition": {},
+            "entity_linking": {},
+            "entity_extraction": {}
+          },
+          "relation": {
+            "relation_extraction": {},
+            "open_information_extraction": {}
+          },
+          "event": {
+            "event_extraction": {}
+          },
+          "coreference": {
+            "coreference_resolution": {}
+          },
+          "linguistic": {
+            "part_of_speech_tagging": {},
+            "word_sense_disambiguation": {}
+          },
+          "semantic": {
+            "semantic_role_labeling": {},
+            "argument_mining": {},
+            "aspect_extraction": {},
+            "opinion_extraction": {}
+          },
+          "information": {
+            "keyphrase_extraction": {},
+            "keyword_extraction": {},
+            "concept_extraction": {},
+            "result_extraction": {},
+            "temporal_information_extraction": {},
+            "claim_evidence_extraction": {}
+          },
+          "slot_filling": {}
+        }
+      },
+      "detection_and_localization": {
+        "detection_target": {
+          "object_detection": {},
+          "anomaly_detection": {},
+          "event_detection": {},
+          "change_detection": {},
+          "document_layout_analysis": {}
+        },
+        "localization_target": {
+          "object_localization": {},
+          "fault_localization": {},
+          "defect_localization": {}
+        }
+      },
+      "regression": {
+        "regression_target": {
+          "pose": {},
+          "depth": {},
+          "quality": {},
+          "distance": {},
+          "similarity": {},
+          "probability": {},
+          "count": {},
+          "age": {},
+          "uncertainty": {},
+          "sensitivity":{}
+        }
+      },
+      "segmentation": {
+        "segmentation_target": {
+          "instance": {},
+          "semantic": {},
+          "panoptic": {}
+        }
+      },
+      "forecasting": {
+        "forecasting_target": {
+          "trajectory": {},
+          "motion": {},
+          "event": {},
+          "value": {}
+        }
+      },
+      "clustering": {
+        "clustering_target": {
+          "instance_clustering": {},
+          "community_detection": {}
+        },
+        "clustering_setting": {
+          "hierarchical": {},
+          "density_based": {}
+        }
+      },
+      "parsing": {
+          "parsing_target":{
+            "syntactic_parsing": {
+            "dependency_parsing": {},
+            "constituency_parsing": {},
+            "shallow_parsing": {
+                "chunking": {}
+            }
+            },
+            "semantic_parsing": {
+            "amr_parsing": {},
+            "drs_parsing": {},
+            "ucca_parsing": {}
+            },
+            "discourse_parsing": {},
+            "scene_parsing": {}
+          }
+      },
+      "tracking": {
+          "tracking_target":{
+            "object_tracking": {
+            "multi_object_tracking": {},
+            "single_object_tracking": {}
+            },
+            "pose_tracking": {},
+            "landmark_tracking": {},
+            "dialog_state_tracking": {},
+            "beat_tracking": {}
+          }
+      },
+      "reconstruction_and_completion": {
+        "reconstruction_target":{
+            "reconstruction": {
+                "object": {},
+                "scene": {},
+                "shape": {}
+            }
+        },
+        "completion_target":{
+            "completion": {
+                "inpainting": {},
+                "outpainting": {},
+                "semantic_scene_completion": {}
+            }
+        }
+      },
+      "alignment_and_matching": {
+          "alignment_and_matching_target":{
+            "registration": {},
+            "matching": {
+            "graph": {},
+            "entity": {},
+            "sequence": {},
+            "semantic_correspondence": {}
+            }
+          }
+      },
+      "restoration_and_enhancement": {
+        "restoration_and_enhancement_target":{
+          "restoration": {
+            "denoising": {},
+            "deblurring": {},
+            "dehazing": {},
+            "deraining": {},
+            "artifact_removal": {}
+            },
+          "enhancement": {
+            "relighting": {},
+            "super_resolution": {},
+            "colorization": {}
+            }
+        }
+        
+      },
+      "source_separation": {
+          "source_separation_target":{
+            "target_source_extraction": {},
+            "speech_separation": {},
+            "speaker_separation": {}
+          }
+      },
+      "control_and_navigation": {
+          "control_and_navigation_target":{
+            "control": {
+            "continuous_control": {},
+            "steering_control": {}
+            },
+            "navigation": {},
+            "manipulation": {
+            "grasping": {}
+            }
+          }
+      }
+    },
+    "general_facets":{
+      "data_type": {
+        "image": {
+          "visual": {
+            "diagram": {},
+            "infographic": {},
+            "chart": {},
+            "screenshot": {},
+            "superpixel_image": {},
+            "x_ray": {}
+          },
+          "3d": {
+            "point_cloud": {},
+            "mesh": {},
+            "voxel": {}
+          }
+        },
+        "multimodal": {},
+        "video": {},
+        "text": {
+          "email": {}
+        },
+        "document": {},
+        "audio": {
+          "speech": {},
+          "sound": {
+            "animal_sound": {},
+            "environmental_sound": {}
+          }
+        },
+        "code": {
+          "sql": {},
+          "pddl": {},
+          "python": {},
+          "java": {},
+          "cpp": {},
+          "js":{},
+          "go":{}
+        },
+        "table": {},
+        "graph": {},
+        "node": {},
+        "time_series": {
+          "trajectory": {}
+        },
+        "sensor_signal": {},
+        "physiological_signal": {},
+        "event_stream": {},
+        "sketch": {}
+      },
+      "input_output_relation": {
+          "speech_to_text": {},
+          "text_to_speech": {},
+          "text_to_image": {},
+          "image_to_text": {},
+          "image_to_image": {},
+          "image_to_code":{},
+          "audio_to_audio": {},
+          "text_to_code": {},
+          "code_to_text": {},
+          "gesture_to_gesture": {},
+          "chart_to_code":{},
+          "data_to_text":{}
+        },
+        "language":{
+            "monolingual":{},
+            "multilingual":{},
+            "cross_lingual":{}
+        },
+        "interaction_type": {
+            "conversational": {},
+            "non_conversational": {}
+        },
+        "interaction_structure": {
+            "single_turn": {},
+            "multi_turn": {}
+        },
+        "context": {
+          "multi_document": {},
+          "long_context": {},
+          "passage_based": {},
+          "single_document": {}
+        },
+      "domain": {
+        "biomedical": {
+          "disease": {},
+          "gene": {},
+          "protein": {},
+          "drug": {},
+          "molecule": {}
+        },
+        "healthcare": {
+          "clinical": {},
+          "public_health": {}
+        },
+        "scientific": {
+          "physics": {},
+          "chemistry": {},
+          "biology": {},
+          "astronomy": {},
+          "earth_science": {},
+          "literature":{}
+        },
+        "mathematics": {
+          "theorem": {}
+        },
+        "finance": {},
+        "business": {
+          "sales": {},
+          "marketing": {},
+          "e_commerce": {}
+        },
+        "law": {},
+        "cybersecurity": {},
+        "computer_science": {},
+        "engineering": {},
+        "manufacturing": {},
+        "energy": {},
+        "agriculture": {},
+        "environment": {
+          "climate": {},
+          "ecology": {}
+        },
+        "transportation": {
+          "traffic": {},
+          "autonomous_driving": {}
+        },
+        "geospatial": {},
+        "education": {},
+        "employment": {},
+        "social_media": {},
+        "psychology":{},
+        "history":{},
+        "news": {},
+        "politics": {},
+        "philosophy":{},
+        "government": {},
+        "fashion": {},
+        "music": {},
+        "gaming": {},
+        "robotics": {},
+        "weather": {},
+        "ethics": {
+          "morality": {}
+        }
+      },
+      "training_paradigm": {
+        "pretraining": {},
+        "fine_tuning": {},
+        "instruction_tuning": {},
+        "reinforcement_learning": {},
+        "imitation_learning": {}
+      },
+      "learning_objective": {
+        "language_modeling": {
+          "next_token_prediction": {},
+          "masked_language_modeling": {}
+        },
+        "representation_learning": {
+          "contrastive_learning": {},
+          "embedding_learning": {}
+        },
+        "reward_modeling": {}
+      },
+      "capabilities": {
+        "understanding": {
+          "language_understanding": {},
+          "visual_understanding": {},
+          "multimodal_understanding": {},
+          "temporal_understanding": {},
+          "cultural_understanding": {},
+          "spatial_understanding": {}
+        },
+        "reasoning": {
+          "logical_reasoning": {
+            "deductive_reasoning": {},
+            "symbolic_reasoning": {}
+          },
+          "mathematical_reasoning": {},
+          "commonsense_reasoning": {
+            "physical_commonsense_reasoning": {}
+          },
+          "spatial_reasoning": {},
+          "compositional_reasoning":{},
+          "temporal_reasoning": {},
+          "causal_reasoning": {},
+          "counterfactual_reasoning": {},
+          "analogical_reasoning": {},
+          "multi_step_reasoning": {},
+          "multi_hop_reasoning": {},
+          "world_knowledge_reasoning": {}
+        },
+        "problem_solving": {},
+        "planning": {},
+        "decision_making": {
+          "sequential_decision_making": {},
+          "interactive_decision_making": {}
+        },
+        "grounding": {},
+        "instruction_following": {},
+        "agentic": {
+          "tool_use": {
+            "tool_calling": {},
+            "tool_use_planning": {},
+            "tool_augmented": {}
+          },
+          "web_interaction": {
+            "web_browsing": {},
+            "web_navigation": {}
+          },
+          "interactive_task_completion": {},
+          "embodied": {
+            "embodied_planning": {}
+          }
+        }
+      },
+      "evaluation": {
+        "robustness": {},
+        "safety": {},
+        "factuality": {},
+        "bias": {},
+        "fairness": {}
+      }
+    }
+}
